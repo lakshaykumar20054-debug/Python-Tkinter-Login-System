@@ -1,58 +1,79 @@
 # Interactive Login System Using Python Tkinter
 
-A desktop-based login application built with **Python and Tkinter**. The project demonstrates how to create a graphical user interface (GUI), accept user input, validate login details, and respond to button events.
+A desktop-based login application built with **Python and Tkinter**. This project demonstrates GUI development, user input validation, password visibility controls, and button event handling.
 
 ## Features
 
-- **Login Interface:** Simple username and password input fields.
-- **Input Validation:** Checks the entered login details.
-- **Show/Hide Password:** Toggle password visibility.
-- **Reset Form:** Clear the input fields.
-- **Message Boxes:** Display feedback for login actions and validation errors.
-- **Interactive GUI:** Uses Tkinter widgets and button event handling.
+- Clean dark-themed graphical user interface.
+- Username and password input fields.
+- Input validation for empty fields.
+- Demo credential verification with success and error messages.
+- Show/hide password option.
+- Reset button to clear the form.
+- Press **Enter** to submit the login form.
 
 ## Technologies Used
 
 - Python 3
 - Tkinter
-- GUI programming
-- Conditional statements and event handling
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3 installed on your computer.
-- Tkinter (included with most standard Python installations).
-
-### Run the Project
-
-1. Clone or download this repository.
-2. Open the project folder in a terminal or code editor.
-3. Run the Python application file included in the repository:
-
-   ```bash
-   python <python-file-name>.py
-   ```
-
-   Replace `<python-file-name>.py` with the actual Python file name in this repository.
+- Object-Oriented Programming (OOP)
+- Event handling and conditional statements
 
 ## Project Structure
 
-The repository contains the Python application file and this README documentation. Add any project screenshots to a `screenshots/` folder if you want to include a visual preview.
+```text
+Python-Tkinter-Login-System/
+├── login_system.py
+├── README.md
+└── .gitignore
+```
+
+## Requirements
+
+- Python 3.8 or later.
+- Tkinter (usually included with the standard Python installation).
+
+No third-party Python packages are required.
+
+## How to Run
+
+1. Clone or download this repository.
+2. Open a terminal in the project folder.
+3. Run the application:
+
+   ```bash
+   python login_system.py
+   ```
+
+   On some systems, use `python3 login_system.py`.
+
+## Demo Login
+
+Use these credentials to test the application:
+
+| Field | Demo value |
+|---|---|
+| Username | `admin` |
+| Password | `admin123` |
+
+Try entering incorrect details, leaving a field empty, toggling **Show password**, and using **Reset Form** to explore the validation and interface behavior.
 
 ## What I Learned
 
-- Creating desktop interfaces with Tkinter.
-- Using labels, entry fields, and buttons.
-- Handling user input and validating form data.
-- Connecting button actions to Python functions.
-- Displaying user feedback with message boxes.
+- Creating desktop GUI applications with Tkinter.
+- Organizing code with Python classes and methods.
+- Working with labels, entry fields, buttons, and checkboxes.
+- Reading and validating user input.
+- Handling button clicks and keyboard events.
+- Displaying feedback with message boxes.
+
+## Important Note
+
+This is an educational demonstration with hard-coded demo credentials. It does **not** use a database, password hashing, or a real authentication service. Do not use it to protect real accounts or sensitive information.
 
 ## Developer
 
-**Lakshay Kumar**  
-Aspiring Data Analyst
+**Lakshay Kumar** — Aspiring Data Analyst
 
 - GitHub: [lakshaykumar20054-debug](https://github.com/lakshaykumar20054-debug)
 - Portfolio: [lakshaykumar20054-debug.github.io](https://lakshaykumar20054-debug.github.io/)
