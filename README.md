@@ -1,23 +1,33 @@
 # Interactive Login System Using Python Tkinter
 
-A desktop-based login application built with **Python and Tkinter**. This project demonstrates GUI development, user input validation, password visibility controls, and button event handling.
+A desktop-based login application built with **Python and Tkinter**. This project demonstrates GUI development, user input validation, password tools, login-attempt handling, and button event handling.
+
+## Live Demo
+
+Try the browser-based simulation: **[Open Interactive Login Demo](https://lakshaykumar20054-debug.github.io/login-demo.html)**
+
+The live demo is a browser simulation of the desktop project. It does not connect to a real authentication service or store credentials.
 
 ## Features
 
 - Clean dark-themed graphical user interface.
 - Username and password input fields.
-- Input validation for empty fields.
-- Demo credential verification with success and error messages.
+- Empty-field and credential validation.
 - Show/hide password option.
-- Reset button to clear the form.
-- Press **Enter** to submit the login form.
+- Password strength meter based on length, letter case, numbers, and symbols.
+- Three-attempt limit with a temporary session lock.
+- Remember username option in the running application.
+- Reset form and keyboard Enter support.
+- Success and error feedback using message boxes.
+- Responsive browser preview with a session activity log.
 
 ## Technologies Used
 
 - Python 3
 - Tkinter
 - Object-Oriented Programming (OOP)
-- Event handling and conditional statements
+- String validation and conditional statements
+- HTML, CSS and JavaScript (browser demo only)
 
 ## Project Structure
 
@@ -35,7 +45,7 @@ Python-Tkinter-Login-System/
 
 No third-party Python packages are required.
 
-## How to Run
+## How to Run the Desktop Application
 
 1. Clone or download this repository.
 2. Open a terminal in the project folder.
@@ -49,14 +59,14 @@ No third-party Python packages are required.
 
 ## Demo Login
 
-Use these credentials to test the application:
+Use these credentials to test the desktop application and browser preview:
 
 | Field | Demo value |
 |---|---|
 | Username | `admin` |
 | Password | `admin123` |
 
-Try entering incorrect details, leaving a field empty, toggling **Show password**, and using **Reset Form** to explore the validation and interface behavior.
+Three incorrect login attempts lock the demo session. Restart the Python application or refresh the browser preview to reset its demo session.
 
 ## What I Learned
 
@@ -64,12 +74,13 @@ Try entering incorrect details, leaving a field empty, toggling **Show password*
 - Organizing code with Python classes and methods.
 - Working with labels, entry fields, buttons, and checkboxes.
 - Reading and validating user input.
-- Handling button clicks and keyboard events.
-- Displaying feedback with message boxes.
+- Building a basic password strength indicator.
+- Handling login attempts and user feedback.
+- Connecting button actions and keyboard events.
 
-## Important Note
+## Important Security Note
 
-This is an educational demonstration with hard-coded demo credentials. It does **not** use a database, password hashing, or a real authentication service. Do not use it to protect real accounts or sensitive information.
+This is an educational demonstration with hard-coded demo credentials. It does **not** use a database, password hashing, HTTPS authentication, or a real authentication service. The password strength meter is a learning aid, not a security audit. Do not use this project to protect real accounts or sensitive information.
 
 ## Developer
 
