@@ -13,7 +13,7 @@ authentication service and must not be used for real accounts.
 import tkinter as tk
 from tkinter import messagebox
 
-from auth_logic import check_credentials, password_strength
+from auth_logic import LoginAttemptGuard, check_credentials, password_strength
 
 
 class LoginApp:
@@ -43,8 +43,7 @@ class LoginApp:
         self.show_password_var = tk.BooleanVar(value=False)
         self.remember_var = tk.BooleanVar(value=False)
 
-        self.failed_attempts = 0
-        self.locked = False
+        self.attempt_guard = LoginAttemptGuard(self.MAX_ATTEMPTS)
         self.saved_username = ""
 
         self._build_interface()
@@ -199,7 +198,7 @@ class LoginApp:
         )
 
     def login(self):
-        if self.locked:
+        if self.attempt_guard.locked:
             self.status_label.configure(
                 text="Login locked after 3 failed attempts. Restart the app to try again.",
                 fg="#F87171"
@@ -228,11 +227,9 @@ class LoginApp:
             )
             return
 
-        self.failed_attempts += 1
-        remaining = self.MAX_ATTEMPTS - self.failed_attempts
+        remaining = self.attempt_guard.register_failure()
 
         if remaining <= 0:
-            self.locked = True
             self.login_button.configure(state="disabled", bg="#475569")
             self.status_label.configure(
                 text="Access locked after 3 incorrect attempts. Restart the app to reset.",
