@@ -15,9 +15,9 @@ The live demo is a browser simulation of the desktop project. It does not connec
 - Empty-field and credential validation.
 - Show/hide password option.
 - Password strength meter based on length, letter case, numbers, and symbols.
-- Three-attempt limit with a temporary session lock.
+- Three-attempt limit enforced by a reusable, unit-tested lockout helper.
 - Login and password-strength logic separated into a reusable Python module.
-- Automated unit tests for valid/invalid credentials and password-strength levels.
+- Automated unit tests for valid/invalid credentials, password-strength levels, and failed-attempt lockout.
 - GitHub Actions workflow that runs the unit tests on pushes and pull requests.
 - Remember username option in the running application.
 - Reset form and keyboard Enter support.
@@ -96,6 +96,7 @@ Three incorrect login attempts lock the demo session. Restart the Python applica
 - Writing automated unit tests with Python's `unittest` framework.
 - Running tests automatically with GitHub Actions.
 - Building a basic password strength indicator.
+- Enforcing a failed-login attempt limit with a separately tested helper.
 - Handling login attempts and user feedback.
 - Connecting button actions and keyboard events.
 
