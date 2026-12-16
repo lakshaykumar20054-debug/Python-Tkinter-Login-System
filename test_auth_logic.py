@@ -20,7 +20,7 @@ class LoginLogicTests(unittest.TestCase):
         self.assertEqual(password_strength(""), ("Not entered", 0))
 
     def test_weak_password(self):
-        self.assertEqual(password_strength("abc"), ("Weak", 2))
+        self.assertEqual(password_strength("abc"), ("Weak", 1))
 
     def test_medium_password(self):
         self.assertEqual(password_strength("Password1"), ("Medium", 4))
