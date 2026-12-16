@@ -30,3 +30,23 @@ def password_strength(password: str) -> tuple[str, int]:
     if score <= 4:
         return "Medium", score
     return "Strong", score
+
+
+class LoginAttemptGuard:
+    """Track failed demo logins and enforce a fixed attempt limit."""
+
+    def __init__(self, max_attempts: int = 3):
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
+        self.max_attempts = max_attempts
+        self.failed_attempts = 0
+
+    @property
+    def locked(self) -> bool:
+        return self.failed_attempts >= self.max_attempts
+
+    def register_failure(self) -> int:
+        """Record one failure and return remaining attempts (zero when locked)."""
+        if not self.locked:
+            self.failed_attempts += 1
+        return max(0, self.max_attempts - self.failed_attempts)
