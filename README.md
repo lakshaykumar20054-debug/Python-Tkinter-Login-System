@@ -65,6 +65,16 @@ No third-party Python packages are required.
 
    On some systems, use `python3 login_system.py`.
 
+## Run Automated Tests
+
+Run the project's unit tests from the repository folder:
+
+```bash
+python -m unittest discover -v
+```
+
+GitHub Actions runs Python syntax checks and the same unit tests automatically on pushes and pull requests.
+
 ## Demo Login
 
 Use these credentials to test the desktop application and browser preview:
