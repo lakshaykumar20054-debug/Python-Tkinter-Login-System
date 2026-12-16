@@ -16,5 +16,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Compile Python files
+        run: python -m py_compile login_system.py auth_logic.py test_auth_logic.py
       - name: Run unit tests
         run: python -m unittest discover -v
