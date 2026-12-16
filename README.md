@@ -16,6 +16,9 @@ The live demo is a browser simulation of the desktop project. It does not connec
 - Show/hide password option.
 - Password strength meter based on length, letter case, numbers, and symbols.
 - Three-attempt limit with a temporary session lock.
+- Login and password-strength logic separated into a reusable Python module.
+- Automated unit tests for valid/invalid credentials and password-strength levels.
+- GitHub Actions workflow that runs the unit tests on pushes and pull requests.
 - Remember username option in the running application.
 - Reset form and keyboard Enter support.
 - Success and error feedback using message boxes.
@@ -34,6 +37,11 @@ The live demo is a browser simulation of the desktop project. It does not connec
 ```text
 Python-Tkinter-Login-System/
 ├── login_system.py
+├── auth_logic.py
+├── test_auth_logic.py
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── README.md
 └── .gitignore
 ```
@@ -74,6 +82,9 @@ Three incorrect login attempts lock the demo session. Restart the Python applica
 - Organizing code with Python classes and methods.
 - Working with labels, entry fields, buttons, and checkboxes.
 - Reading and validating user input.
+- Separating business logic from the graphical interface.
+- Writing automated unit tests with Python's `unittest` framework.
+- Running tests automatically with GitHub Actions.
 - Building a basic password strength indicator.
 - Handling login attempts and user feedback.
 - Connecting button actions and keyboard events.
