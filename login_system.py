@@ -13,6 +13,8 @@ authentication service and must not be used for real accounts.
 import tkinter as tk
 from tkinter import messagebox
 
+from auth_logic import check_credentials, password_strength
+
 
 class LoginApp:
     """Build and manage the interactive login window."""
@@ -182,19 +184,13 @@ class LoginApp:
         if not password:
             label, color, width = "Not entered", self.MUTED, 0
         else:
-            score = sum((
-                len(password) >= 8,
-                any(c.islower() for c in password),
-                any(c.isupper() for c in password),
-                any(c.isdigit() for c in password),
-                any(not c.isalnum() for c in password),
-            ))
-            if score <= 2:
-                label, color, width = "Weak", "#F87171", 25
-            elif score <= 4:
-                label, color, width = "Medium", "#FBBF24", 60
+            label, score = password_strength(password)
+            if label == "Weak":
+                color, width = "#F87171", 25
+            elif label == "Medium":
+                color, width = "#FBBF24", 60
             else:
-                label, color, width = "Strong", self.ACCENT, 100
+                color, width = self.ACCENT, 100
         self.strength_label.configure(text=label, fg=color)
         self.strength_bar.configure(bg=color)
         self.strength_track.update_idletasks()
@@ -220,7 +216,7 @@ class LoginApp:
             )
             return
 
-        if username == self.DEMO_USERNAME and password == self.DEMO_PASSWORD:
+        if check_credentials(username, password):
             self.saved_username = username if self.remember_var.get() else ""
             self.status_label.configure(
                 text="Login successful. Welcome, " + username + "!",
